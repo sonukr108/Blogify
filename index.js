@@ -11,7 +11,7 @@ const blogRoute = require('./routes/blog');
 const { checkForAuthenticationCookie } = require('./middlewares/authentication');
 
 const app = express();
-const PORT = process.env.PORT || 8000;
+const PORT = process.env.PORT || 8001;
 
 mongoose.connect(process.env.MONGO_URI).then(e => { console.log("MongoDB Connected") });
 
