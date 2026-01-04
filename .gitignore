@@ -26,7 +26,7 @@ build/
 coverage/
 
 # Uploads (user files)
-public/uploads/
+
 
 # IDE / Editor
 .vscode/
