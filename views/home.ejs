@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('./partials/head') %>
+        <title>Home Page</title>
+</head>
+
+<body>
+    <%- include('./partials/nav') %>
+        <p class="h5 fw-bold container mt-3">Welcome in home page</p>
+        <div class="container mt-3 d-flex gap-2 flex-wrap">
+            <% blogs.forEach(blog=> { %>
+                <div class="col-md-4 d-flex">
+                    <div class="card h-120 w-100">
+
+                        <!-- Image -->
+                        <img src="<%= blog.coverImageURL %>" class="card-img-top" alt="Blog image"
+                            style="height: 200px; object-fit: cover;">
+
+                        <div class="card-body d-flex flex-column">
+
+                            <!-- Title (fixed height) -->
+                            <h5 class="card-title" style="min-height: 56px;">
+                                <%= blog.title %>
+                            </h5>
+
+                            <!-- Body (3 lines max) -->
+                            <p class="card-text" style="
+          display: -webkit-box;
+          -webkit-line-clamp: 3;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        ">
+                                <%= blog.body %>
+                            </p>
+
+                            <!-- Button at bottom -->
+                            <a href="/blog/<%= blog._id %>" class="btn btn-primary mt-auto">
+                                View Details
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <% }) %>
+        </div>
+        <%- include('./partials/scripts') %>
+</body>
+
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('./partials/head') %>
+        <title>Blog Page</title>
+</head>
+
+<body>
+    <%- include('./partials/nav') %>
+        <div class="container mt-5">
+            <!-- Blog Title -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h3 class="fw-bold">
+                        <%= blog.title %>
+                    </h3>
+                    <hr />
+                </div>
+            </div>
+
+            <!-- Cover Image -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <img src="<%= blog.coverImageURL %>" alt="Blog cover image" class="img-fluid rounded shadow-sm w-50"
+                        style=" object-fit: cover;" />
+                </div>
+            </div>
+
+            <!-- Blog Content -->
+            <div class="row">
+                <div class="m-auto">
+                    <p class="fs-5 text-secondary">
+                        <%= blog.body %>
+                    </p>
+                </div>
+            </div>
+            <!-- Blog info -->
+            <div class="">
+                <hr>
+                <h5>Posted by :</h5>
+                <img src="<%= blog.createdBy.profileImageURL %>" height="50" alt="user profile image">
+                <%= blog.createdBy.fullName %>
+            </div>
+            <!-- all comments -->
+            <div class="mb-3">
+                <hr>
+                <h5>Comments (<%= comments.length %>)</h5>
+                <% comments.forEach(comment=> { %>
+                    <div class="mt-3">
+                        <img src="<%= comment.createdBy.profileImageURL %>" height="50" alt="user profile image">
+                        <%= comment.createdBy.fullName %> : <%= comment.content %>
+                    </div>
+                    <% }) %>
+
+                        <% if (locals.user) { %>
+                            <form action="/blog/comment/<%= blog.id %>" method="post">
+                                <div class="mb-3 mt-3">
+                                    <input type="text" class="form-control" id="content" name="content"
+                                        placeholder="Leave a comment.">
+                                </div>
+                                <input class="btn btn-outline-primary" type="submit" value="Send comment">
+                            </form>
+                            <% } %>
+            </div>
+        </div>
+
+        <%- include('./partials/scripts') %>
+</body>
+
+</html>
